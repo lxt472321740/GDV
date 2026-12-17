@@ -1,0 +1,18 @@
+# Default GDV Hyperparameter Configuration
+execution:
+  max_steps: 50
+  max_attempts: 3
+  retrieval_threshold: 0.6
+  context_window: 65536
+
+hkg:
+  eta_app: 0.80
+  eta_cross: 0.85
+  m_app: 2
+  m_cross: 2
+
+rav:
+  validation_budget_k: 4
+  min_source_gain_gamma: 0.5
+  regression_tolerance_epsilon: 0.05
+  use_baseline_cache: true
