@@ -48,7 +48,14 @@ GDV/
 │   ├── generalization.py    # Hierarchical Knowledge Generalization (HKG)
 │   ├── diagnosis.py         # Multi-Trajectory Failure Diagnosis (MTFD)
 │   ├── validation.py        # Regression-Aware Validation (RAV) & narrowing
+│   ├── skill_store.py       # Structured skill packages, snapshots, and rule diffs
+│   ├── prompts.py           # Structured prompt templates (Appendix G)
+│   ├── metrics.py           # SR, TSR, RR, and FAA metric implementations
 │   └── pipeline.py          # End-to-end GDV evolution loop (Algorithm 1)
+├── scripts/
+│   └── run_eval.sh          # Evaluation entry script
+├── tests/
+│   └── test_gdv_core.py     # Unit tests for HKG, MTFD, RAV, and Algorithm 1
 ├── requirements.txt
 └── README.md
 ```
@@ -66,8 +73,11 @@ pip install -r requirements.txt
 ## Quick Start
 
 ```bash
+# Run unit tests to verify core GDV modules
+python -m unittest discover -s tests -v
+
 # Run GDV evolution with default configuration
-python -m gdv.pipeline --config configs/gdv_default.yaml --benchmark mobileworld
+bash scripts/run_eval.sh mobileworld configs/gdv_default.yaml
 ```
 
 ## Citation
